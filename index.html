@@ -1,261 +1,484 @@
-<!DOCTYPE html>
-<html lang="en">
 
-  <head>
-    <meta charset="UTF-8">
-    <title>space waves</title>
-    
+<!DOCTYPE html><html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Brothers Electronics</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}body{ font-family:'Poppins',sans-serif; background:#f4f6f9; color:#111; }
 
-  </head>
-    
-  <body>
-  <!DOCTYPE html>
+img{ width:100%; display:block; }
 
+header{ background:#111827; color:#fff; position:sticky; top:0; z-index:1000; box-shadow:0 2px 10px rgba(0,0,0,0.15); }
 
-<!-- Ultimate Game Stash file--> 
-<!-- For the regularly updating doc go to https://docs.google.com/document/d/1_FmH3BlSBQI7FGgAQL59-ZPe8eCxs35wel6JUyVaG8Q/ --> 
+.navbar{ max-width:1300px; margin:auto; display:flex; align-items:center; justify-content:space-between; padding:16px 20px; }
 
+.logo{ display:flex; align-items:center; gap:10px; }
 
+.logo-box{ width:42px; height:42px; border-radius:12px; background:#2563eb; display:flex; align-items:center; justify-content:center; font-size:22px; font-weight:700; }
 
+.logo h1{ font-size:20px; font-weight:700; }
 
-<html lang="en-us">
-  <base href="https://cdn.jsdelivr.net/gh/bubbls/UGS-Assets@d84a892372bc6e836fafbd784d9c12f83071b9e3/space%20waves/">
-  <head>
-    <meta charset="utf-8">
-    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-    <title>Space Waves</title>
-    <link rel="stylesheet" href="TemplateData/style.css">
-	<link rel="manifest" href="manifest.json">
-  </head>
-  <body class="noselect">
-    <div id="unity-container">
-      <canvas id="unity-canvas"></canvas>
-    </div>
-    <div id="loading-cover" style="display:none;">
-      <div id="unity-loading-bar">
-        <div id="unity-logo"><img src="logo.png"></div>
-        </br></br></br>
-        <div id="unity-progress-bar-empty" style="display: none;">
-          <div id="unity-progress-bar-full"></div>
-        </div>
-        <div class="spinner"></div>
+.logo span{ display:block; font-size:12px; opacity:0.8; }
+
+nav{ display:flex; gap:22px; }
+
+nav a{ text-decoration:none; color:#fff; font-size:14px; transition:0.3s; }
+
+nav a:hover{ color:#60a5fa; }
+
+.hero{ background:linear-gradient(rgba(17,24,39,0.75),rgba(17,24,39,0.75)),url('https://images.unsplash.com/photo-1519389950473-47ba0277781c?q=80&w=1200&auto=format&fit=crop'); background-size:cover; background-position:center; min-height:88vh; display:flex; align-items:center; justify-content:center; padding:30px 20px; }
+
+.hero-content{ max-width:1200px; width:100%; display:grid; grid-template-columns:1fr 1fr; gap:40px; align-items:center; }
+
+.hero-left h2{ font-size:54px; line-height:1.1; color:#fff; margin-bottom:18px; }
+
+.hero-left p{ color:#e5e7eb; font-size:16px; line-height:1.7; margin-bottom:28px; }
+
+.hero-btns{ display:flex; gap:14px; flex-wrap:wrap; }
+
+.btn{ padding:14px 22px; border-radius:14px; border:none; cursor:pointer; font-size:15px; font-weight:600; transition:0.3s; }
+
+.btn-primary{ background:#2563eb; color:#fff; }
+
+.btn-primary:hover{ background:#1d4ed8; }
+
+.btn-secondary{ background:#fff; color:#111827; }
+
+.hero-card{ background:#fff; border-radius:28px; overflow:hidden; box-shadow:0 18px 50px rgba(0,0,0,0.2); }
+
+.hero-card img{ height:100%; object-fit:cover; }
+
+.section{ padding:80px 20px; }
+
+.container{ max-width:1300px; margin:auto; }
+
+.section-title{ text-align:center; margin-bottom:50px; }
+
+.section-title h3{ font-size:38px; margin-bottom:12px; }
+
+.section-title p{ color:#6b7280; }
+
+.categories{ display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:22px; }
+
+.category-card{ background:#fff; border-radius:24px; overflow:hidden; box-shadow:0 10px 24px rgba(0,0,0,0.08); transition:0.3s; }
+
+.category-card:hover{ transform:translateY(-6px); }
+
+.category-card img{ height:220px; object-fit:cover; }
+
+.category-content{ padding:18px; }
+
+.category-content h4{ font-size:20px; margin-bottom:8px; }
+
+.category-content p{ color:#6b7280; font-size:14px; }
+
+.products{ display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:24px; }
+
+.product-card{ background:#fff; border-radius:24px; overflow:hidden; box-shadow:0 10px 28px rgba(0,0,0,0.08); transition:0.3s; }
+
+.product-card:hover{ transform:translateY(-6px); }
+
+.product-card img{ height:250px; object-fit:cover; }
+
+.product-content{ padding:18px; }
+
+.product-content h5{ font-size:18px; margin-bottom:10px; }
+
+.price-row{ display:flex; align-items:center; justify-content:space-between; margin-bottom:14px; }
+
+.price{ font-size:20px; color:#2563eb; font-weight:700; }
+
+.rating{ color:#f59e0b; font-size:14px; }
+
+.product-content button{ width:100%; padding:12px; border:none; border-radius:12px; background:#111827; color:#fff; font-size:14px; cursor:pointer; }
+
+.features{ display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:22px; }
+
+.feature-box{ background:#fff; padding:28px; border-radius:24px; text-align:center; box-shadow:0 10px 25px rgba(0,0,0,0.08); }
+
+.feature-icon{ width:70px; height:70px; border-radius:20px; background:#dbeafe; color:#2563eb; display:flex; align-items:center; justify-content:center; margin:auto; font-size:32px; margin-bottom:18px; }
+
+.feature-box h4{ margin-bottom:12px; }
+
+.feature-box p{ color:#6b7280; line-height:1.7; }
+
+.review-slider{ position:relative; overflow:hidden; }
+
+.review-track{ display:flex; transition:0.5s; }
+
+.review-card{ min-width:100%; background:#fff; border-radius:28px; padding:40px; text-align:center; box-shadow:0 10px 25px rgba(0,0,0,0.08); }
+
+.review-card h4{ margin-top:16px; }
+
+.review-card p{ color:#6b7280; margin-top:12px; line-height:1.8; }
+
+.review-dots{ display:flex; justify-content:center; gap:10px; margin-top:20px; }
+
+.dot{ width:12px; height:12px; border-radius:50%; background:#cbd5e1; cursor:pointer; }
+
+.dot.active{ background:#2563eb; }
+
+.contact-grid{ display:grid; grid-template-columns:1fr 1fr; gap:30px; }
+
+.contact-card, .form-card{ background:#fff; padding:32px; border-radius:28px; box-shadow:0 10px 24px rgba(0,0,0,0.08); }
+
+.contact-item{ margin-bottom:24px; }
+
+.contact-item h4{ margin-bottom:8px; }
+
+.contact-item p{ color:#6b7280; }
+
+form{ display:flex; flex-direction:column; gap:16px; }
+
+input, textarea{ width:100%; padding:16px; border-radius:14px; border:1px solid #d1d5db; font-family:inherit; }
+
+textarea{ resize:none; height:130px; }
+
+footer{ background:#111827; color:#fff; padding:50px 20px 25px; }
+
+.footer-grid{ max-width:1300px; margin:auto; display:grid; grid-template-columns:2fr 1fr 1fr; gap:30px; margin-bottom:35px; }
+
+.footer-grid h4{ margin-bottom:16px; }
+
+.footer-grid p, .footer-grid a{ color:#cbd5e1; text-decoration:none; line-height:2; }
+
+.footer-bottom{ text-align:center; border-top:1px solid rgba(255,255,255,0.1); padding-top:20px; color:#9ca3af; }
+
+.mobile-toggle{ display:none; font-size:28px; cursor:pointer; }
+
+@media(max-width:900px){ .hero-content, .contact-grid, .footer-grid{ grid-template-columns:1fr; }
+
+.hero-left h2{ font-size:42px; }
+
+nav{ position:absolute; top:74px; left:0; width:100%; background:#111827; flex-direction:column; padding:20px; display:none; }
+
+nav.active{ display:flex; }
+
+.mobile-toggle{ display:block; } }
+
+@media(max-width:600px){ .hero-left h2{ font-size:34px; }
+
+.section-title h3{ font-size:30px; }
+
+.review-card{ padding:24px; } } </style>
+
+</head>
+<body><header>
+  <div class="navbar">
+    <div class="logo">
+      <div class="logo-box">B</div>
+      <div>
+        <h1>Brothers Electronics</h1>
+        <span>Electronics Store • Kolkata</span>
       </div>
+    </div><nav id="navMenu">
+  <a href="#home">Home</a>
+  <a href="#categories">Categories</a>
+  <a href="#products">Products</a>
+  <a href="#reviews">Reviews</a>
+  <a href="#contact">Contact</a>
+</nav>
+
+<div class="mobile-toggle" id="menuBtn">☰</div>
+
+  </div>
+</header><section class="hero" id="home">
+  <div class="hero-content">
+    <div class="hero-left">
+      <h2>Latest Electronics At The Best Prices</h2>
+      <p>
+        Brothers Electronics offers premium smartphones, laptops, TVs, accessories, and home appliances with trusted service and exciting deals.
+      </p><div class="hero-btns">
+    <button class="btn btn-primary">Shop Now</button>
+    <button class="btn btn-secondary">View Offers</button>
+  </div>
+</div>
+
+<div class="hero-card">
+  <img src="https://images.unsplash.com/photo-1517336714739-489689fd1ca8?q=80&w=1200&auto=format&fit=crop" alt="Electronics">
+</div>
+
+  </div>
+</section><section class="section" id="categories">
+  <div class="container">
+    <div class="section-title">
+      <h3>Popular Categories</h3>
+      <p>Explore trending electronic products and accessories</p>
+    </div><div class="categories">
+  <div class="category-card">
+    <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?q=80&w=1200&auto=format&fit=crop">
+    <div class="category-content">
+      <h4>Smartphones</h4>
+      <p>Latest Android and iPhone models with exciting offers.</p>
     </div>
-	
-	<script src="microsoftDataMigrationDO.js"></script>
-    <script>
-      document.addEventListener("DOMContentLoaded", () => {
-        microsoftMigration();
-      });
-	  
-      window.addEventListener("PlayerPrefsReady", () => {
-        migratePlayerPrefs();
-      });
-    </script>
-	
-    <script>
-	  window.addEventListener("load", function () {
-        if ("serviceWorker" in navigator) {
-          navigator.serviceWorker.register("ServiceWorker.js");
-        }
-      });
-	  
-	  const container = document.querySelector("#unity-container");
-      const canvas = document.querySelector("#unity-canvas");
-      const loadingCover = document.querySelector("#loading-cover");
-      const progressBarEmpty = document.querySelector("#unity-progress-bar-empty");
-      const progressBarFull = document.querySelector("#unity-progress-bar-full");
-      const spinner = document.querySelector('.spinner');
+  </div>
 
-      const buildUrl = "Build";
-      const loaderUrl = buildUrl + "/dae5c7bd2b15915f51ae4e56b8f5367d.loader.js";
-      const config = {
-        dataUrl: buildUrl + "/568ea6b3af616bd57f419c508c933303.data.unityweb",
-        frameworkUrl: buildUrl + "/c699bc4c24abfbdb4c8b3e15b0af7d3f.framework.js.unityweb",
-        codeUrl: buildUrl + "/7fb5141de5923189bc1dc5f94eb619f2.wasm.unityweb",
-        streamingAssetsUrl: "StreamingAssets",
-        companyName: "do.Games",
-        productName: "Space Waves",
-        productVersion: "1.1.2-ms",
-		matchWebGLToCanvasSize: "false"
-      };
-	  
-      loadingCover.style.display = "";
-	  
-	  var needMigrate = false;
-	  var gameInstance;
-      var script = document.createElement("script");
-      script.src = loaderUrl;
-      script.onload = () => {
-        createUnityInstance(canvas, config, (progress) => {
-		  spinner.style.display = "none";
-          progressBarEmpty.style.display = "";
-          progressBarFull.style.width = 100 * progress + "%";
-        }).then((unityInstance) => {
-		  console.log("<do.G> Unity inited");
-          gameInstance = unityInstance;
-          loadingCover.style.display = "none";
-		  resizeCanvas();
-		  loadAds();
-		  
-		  if (needMigrate) {
-			needMigrate = false;
-		    gameInstance.SendMessage('MSStartSDK', 'OnMigratePlayerPrefs', window["fetchPlayerPrefs"]);
-		  }
-		  
-        }).catch((message) => {
-          alert(message);
-        });
-      };
-      document.body.appendChild(script);
-	  
-	  // Focus
-  	  function setFocus() {
-  	    container.focus();
-  		window.focus();
-  		canvas.focus();
-  	  }
+  <div class="category-card">
+    <img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?q=80&w=1200&auto=format&fit=crop">
+    <div class="category-content">
+      <h4>Laptops</h4>
+      <p>Gaming, office, and creator laptops from top brands.</p>
+    </div>
+  </div>
 
-  	  window.addEventListener("touchstart", () => {
-  	    setFocus();
-  	  });
-  	  window.addEventListener("pointerdown", () => {
-  	    setFocus();
-  	  });
-  	  window.addEventListener("resize", () => {
-  	    setFocus();
-		resizeCanvas();
-  	  });
-	  
-	  function resizeCanvas() {
-		var pixelRatio = window.devicePixelRatio || 1;
-		var width = canvas.clientWidth * pixelRatio;
-		var height = canvas.clientHeight * pixelRatio;
-			
-		if (canvas.width != width || canvas.height != height) {
-			if (height > 1080) {
-				canvas.width = Math.floor(width / height * 1080);
-				canvas.height = 1080;
-			}
-			else
-			{
-				canvas.width = width;
-				canvas.height = height;
-			}
-		}
-	  }
-	  
-	  function migratePlayerPrefs() {
-	    if (typeof gameInstance !== 'undefined') {
-		  gameInstance.SendMessage('MSStartSDK', 'OnMigratePlayerPrefs', window["fetchPlayerPrefs"]);
-		} else {
-		  needMigrate = true;
-		}
-	  }
-    </script>
-	
-	<script src="msstart-v1.0.0-rc.13.min.js"></script>
-	
-	<script>
-	
-	  var _interstitialAdInstance = null;
-	  var _rewardedAdInstance = null;
-	  
-	  function loadAds() {
-	    loadInterstitialAd();
-	    loadRewardedAd();
-	  }
-	  
-	  function loadInterstitialAd() {
-	    _interstitialAdInstance = null;
-		
-		$msstart.loadAdsAsync().then(adInstance => {
-		  // Use the adInstance.instanceId to make a call to showAdsAsync
-		  _interstitialAdInstance = adInstance;
-		  console.log("Interstitial ad successfully loaded!");
-	    }).catch(e => {
-		  console.error('<do.G> Error loading interstitial ad. Will retry in 20 seconds...', e);
-		  setTimeout(loadInterstitialAd, 20000);
-		});
-	  }
-	  
-	  function loadRewardedAd() {
-	    _rewardedAdInstance = null;
-		
-		$msstart.loadAdsAsync(true).then(adInstance => {
-		  // Pass in boolean true for the optional parameter isRewardedAd, to fetch Rewarded ads
-		  _rewardedAdInstance = adInstance;
-		  console.log("Rewarded ad successfully loaded!");
-	    }).catch(e => {
-		  console.error('<do.G> Error loading rewarded ad. Will retry in 20 seconds...', e);
-		  setTimeout(loadRewardedAd, 20000);
-		});
-	  }
-	  
-	  async function showInterstitialAd() {
-	    if (_interstitialAdInstance == null) {
-		  gameInstance.SendMessage('MSStartSDK', 'OnInterstitialAdShowError');
-		  return;
-		}
-		
-		let t;
-		
-		try {
-		  t = await $msstart.showAdsAsync(_interstitialAdInstance.instanceId);
-		} catch (e) {
-		  console.error('<do.G> Error show interstitial ad: ', e);
-		  gameInstance.SendMessage('MSStartSDK', 'OnInterstitialAdShowError');
-		  loadInterstitialAd();
-		}
-		
-		if (t) {
-		  try {
-		    await t.showAdsCompletedAsync;
-			gameInstance.SendMessage('MSStartSDK', 'OnInterstitialAdClose');
-			loadInterstitialAd();
-		  } catch (e) {
-            console.error('<do.G> Error interstitial showAdsCompletedAsync: ', e);
-		    gameInstance.SendMessage('MSStartSDK', 'OnInterstitialAdShowError');
-		    loadInterstitialAd();
-          }
-		}
-	  }
-	  
-	  async function showRewardedAd() {
-	    if (_rewardedAdInstance == null) {
-		  gameInstance.SendMessage('MSStartSDK', 'OnRewardedAdShowError');
-		  return;
-		}
-		
-		let t;
-		
-		try {
-		  t = await $msstart.showAdsAsync(_rewardedAdInstance.instanceId);
-		} catch (e) {
-		  console.error('<do.G> Error show rewarded ad: ', e);
-		  gameInstance.SendMessage('MSStartSDK', 'OnRewardedAdShowError');
-		  loadRewardedAd();
-		}
-		
-		if (t) {
-		  try {
-		    await t.showAdsCompletedAsync;
-			gameInstance.SendMessage('MSStartSDK', 'OnReward');
-			loadRewardedAd();
-		  } catch (e) {
-            console.error('<do.G> Error rewarded showAdsCompletedAsync: ', e);
-		    gameInstance.SendMessage('MSStartSDK', 'OnRewardedAdShowError');
-		    loadRewardedAd();
-          }
-		}
-	  }
-	  
-	</script>
-	
-  </body>
-</html>
-    
-  </body>
-  
+  <div class="category-card">
+    <img src="https://images.unsplash.com/photo-1593784991095-a205069470b6?q=80&w=1200&auto=format&fit=crop">
+    <div class="category-content">
+      <h4>Televisions</h4>
+      <p>Smart TVs with crystal-clear display and surround sound.</p>
+    </div>
+  </div>
+
+  <div class="category-card">
+    <img src="https://images.unsplash.com/photo-1585298723682-7115561c51b7?q=80&w=1200&auto=format&fit=crop">
+    <div class="category-content">
+      <h4>Accessories</h4>
+      <p>Chargers, headphones, speakers, smartwatches and more.</p>
+    </div>
+  </div>
+</div>
+
+  </div>
+</section><section class="section" id="products" style="background:#eef2ff;">
+  <div class="container">
+    <div class="section-title">
+      <h3>Featured Products</h3>
+      <p>Top-selling electronics from premium brands</p>
+    </div><div class="products">
+  <div class="product-card">
+    <img src="https://images.unsplash.com/photo-1510557880182-3d4d3cba35a5?q=80&w=1200&auto=format&fit=crop">
+    <div class="product-content">
+      <h5>Premium Smartphone</h5>
+      <div class="price-row">
+        <div class="price">₹39,999</div>
+        <div class="rating">★★★★★</div>
+      </div>
+      <button>Add To Cart</button>
+    </div>
+  </div>
+
+  <div class="product-card">
+    <img src="https://images.unsplash.com/photo-1541807084-5c52b6b3adef?q=80&w=1200&auto=format&fit=crop">
+    <div class="product-content">
+      <h5>Wireless Headphones</h5>
+      <div class="price-row">
+        <div class="price">₹5,499</div>
+        <div class="rating">★★★★☆</div>
+      </div>
+      <button>Add To Cart</button>
+    </div>
+  </div>
+
+  <div class="product-card">
+    <img src="https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?q=80&w=1200&auto=format&fit=crop">
+    <div class="product-content">
+      <h5>Gaming Laptop</h5>
+      <div class="price-row">
+        <div class="price">₹89,999</div>
+        <div class="rating">★★★★★</div>
+      </div>
+      <button>Add To Cart</button>
+    </div>
+  </div>
+
+  <div class="product-card">
+    <img src="https://images.unsplash.com/photo-1593305841991-05c297ba4575?q=80&w=1200&auto=format&fit=crop">
+    <div class="product-content">
+      <h5>Smart LED TV</h5>
+      <div class="price-row">
+        <div class="price">₹54,999</div>
+        <div class="rating">★★★★☆</div>
+      </div>
+      <button>Add To Cart</button>
+    </div>
+  </div>
+</div>
+
+  </div>
+</section><section class="section">
+  <div class="container">
+    <div class="section-title">
+      <h3>Why Choose Us</h3>
+      <p>Trusted electronics store with quality products and support</p>
+    </div><div class="features">
+  <div class="feature-box">
+    <div class="feature-icon">⚡</div>
+    <h4>Fast Delivery</h4>
+    <p>Quick and secure delivery across Kolkata and nearby locations.</p>
+  </div>
+
+  <div class="feature-box">
+    <div class="feature-icon">🛡</div>
+    <h4>Warranty Support</h4>
+    <p>Genuine products with official warranty and support services.</p>
+  </div>
+
+  <div class="feature-box">
+    <div class="feature-icon">💳</div>
+    <h4>Easy Payments</h4>
+    <p>UPI, EMI, debit cards, credit cards and cash payment options.</p>
+  </div>
+</div>
+
+  </div>
+</section><section class="section" id="reviews" style="background:#eef2ff;">
+  <div class="container">
+    <div class="section-title">
+      <h3>Customer Reviews</h3>
+      <p>Rated 3.9 by customers for quality products and service</p>
+    </div><div class="review-slider">
+  <div class="review-track" id="reviewTrack">
+
+    <div class="review-card">
+      <div class="rating">★★★★★</div>
+      <h4>Rahul Sharma</h4>
+      <p>
+        Excellent collection of electronics and helpful staff. I bought a laptop at a very competitive price.
+      </p>
+    </div>
+
+    <div class="review-card">
+      <div class="rating">★★★★☆</div>
+      <h4>Priya Das</h4>
+      <p>
+        Good customer service and genuine products. Delivery was quick and packaging was secure.
+      </p>
+    </div>
+
+    <div class="review-card">
+      <div class="rating">★★★★★</div>
+      <h4>Arjun Roy</h4>
+      <p>
+        Best electronics store experience in Kolkata. Nice offers on smartphones and accessories.
+      </p>
+    </div>
+
+  </div>
+
+  <div class="review-dots">
+    <div class="dot active"></div>
+    <div class="dot"></div>
+    <div class="dot"></div>
+  </div>
+</div>
+
+  </div>
+</section><section class="section" id="contact">
+  <div class="container">
+    <div class="section-title">
+      <h3>Contact Us</h3>
+      <p>Visit our store or send us a message anytime</p>
+    </div><div class="contact-grid">
+  <div class="contact-card">
+    <div class="contact-item">
+      <h4>Store Name</h4>
+      <p>Brothers Electronics</p>
+    </div>
+
+    <div class="contact-item">
+      <h4>Location</h4>
+      <p>Kolkata, West Bengal</p>
+    </div>
+
+    <div class="contact-item">
+      <h4>Opening Hours</h4>
+      <p>Monday - Sunday • 10:00 AM to 9:00 PM</p>
+    </div>
+
+    <div class="contact-item">
+      <h4>Customer Rating</h4>
+      <p>3.9 ★ based on customer reviews</p>
+    </div>
+  </div>
+
+  <div class="form-card">
+    <form id="contactForm">
+      <input type="text" placeholder="Your Name" required>
+      <input type="email" placeholder="Your Email" required>
+      <textarea placeholder="Write your message"></textarea>
+      <button class="btn btn-primary" type="submit">Send Message</button>
+    </form>
+  </div>
+</div>
+
+  </div>
+</section><footer>
+  <div class="footer-grid">
+    <div>
+      <h4>Brothers Electronics</h4>
+      <p>
+        Your trusted destination for electronics, gadgets, smart devices, and accessories in Kolkata.
+      </p>
+    </div><div>
+  <h4>Quick Links</h4>
+  <a href="#home">Home</a><br>
+  <a href="#products">Products</a><br>
+  <a href="#reviews">Reviews</a><br>
+  <a href="#contact">Contact</a>
+</div>
+
+<div>
+  <h4>Support</h4>
+  <p>Email Support</p>
+  <p>Warranty Services</p>
+  <p>Store Assistance</p>
+</div>
+
+  </div>  <div class="footer-bottom">
+    © 2026 Brothers Electronics. All Rights Reserved.
+  </div>
+</footer><script>
+const menuBtn = document.getElementById('menuBtn');
+const navMenu = document.getElementById('navMenu');
+
+menuBtn.addEventListener('click',()=>{
+  navMenu.classList.toggle('active');
+});
+
+const track = document.getElementById('reviewTrack');
+const dots = document.querySelectorAll('.dot');
+let current = 0;
+
+function updateSlider(){
+  track.style.transform = `translateX(-${current * 100}%)`;
+
+  dots.forEach(dot=>dot.classList.remove('active'));
+  dots[current].classList.add('active');
+}
+
+function autoSlide(){
+  current++;
+
+  if(current > 2){
+    current = 0;
+  }
+
+  updateSlider();
+}
+
+setInterval(autoSlide,3500);
+
+dots.forEach((dot,index)=>{
+  dot.addEventListener('click',()=>{
+    current = index;
+    updateSlider();
+  });
+});
+
+const contactForm = document.getElementById('contactForm');
+
+contactForm.addEventListener('submit',(e)=>{
+  e.preventDefault();
+  alert('Thank you for contacting Brothers Electronics!');
+  contactForm.reset();
+});
+</script></body>
 </html>
